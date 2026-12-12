@@ -1,7 +1,7 @@
 # Hotel AI Agent
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Lobby_Reception.jpg/960px-Lobby_Reception.jpg" alt="Hotel lobby reception at The Peninsula Paris" width="100%" />
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lobby_Reception.jpg?width=960" alt="Hotel lobby reception at The Peninsula Paris" width="100%" />
 </p>
 
 <p align="center">
@@ -106,7 +106,7 @@ This is a hypothesis, not validated demand. Customer discovery, measurable time 
 
 ## Image credit
 
-The cover photograph, **“Lobby Reception” by Marketingppr**, depicts the interior of The Peninsula Paris. It is dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lobby_Reception.jpg). The README uses a 960-pixel Wikimedia thumbnail rather than the 10 MB original. The photograph is illustrative only and does not depict this software or imply endorsement.
+The cover photograph, **“Lobby Reception” by Marketingppr**, depicts the interior of The Peninsula Paris. It is dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lobby_Reception.jpg). The image is requested at 960 pixels wide to avoid loading the 10.06 MB original. It is illustrative only and does not depict this software or imply endorsement.
 
 ---
 
