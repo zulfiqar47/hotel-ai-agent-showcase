@@ -76,6 +76,7 @@ The technical detail is split into focused pages so the README stays quick to sc
 
 | Guide | What it covers |
 |---|---|
+| [Hotel operator guide](docs/hotel-operator-guide.md) | Agent jobs, guest workflows, staff handover and hotel value in hospitality language |
 | [System architecture](docs/architecture.md) | Components, boundaries, data flow and trust boundaries |
 | [Guest enquiry workflow](docs/guest-enquiry-workflow.md) | Intent handling, retrieval, tool decisions and human approval |
 | [Engineering, testing and security](docs/engineering-quality.md) | Scratch work, formal tests, quality gates, security and evaluation |
