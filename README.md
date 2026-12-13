@@ -5,8 +5,10 @@
 </p>
 
 <p align="center">
-  <strong>A human-supervised AI assistant for hotel guest enquiries — explored through an engineering portfolio project.</strong>
+  <strong>A human-supervised AI agent for hotel guest enquiries — explored through an engineering portfolio project.</strong>
 </p>
+
+Autonomy level: approval-gated. The agent uses tools, retrieval and persisted state, but consequential actions (booking confirmation, guest-facing sends) require authorised human approval. Autonomy expands only as evaluation evidence supports it.
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active%20development-orange" alt="Active development" />
@@ -23,13 +25,13 @@
 
 One central Hotel AI Agent is being designed to support guest enquiries across multiple communication channels. The first planned demonstration is website chat, followed by WhatsApp Business. An AI telephone receptionist is a later capability.
 
-**Important:** none of those guest-facing channel integrations is currently complete. The private engineering project contains a FastAPI hotel-bookings API and an early hotel-policy RAG assistant. See [Product channels and integrations](docs/product-channels-and-integrations.md) for the exact current position and staged plan.
+**Important:** none of those guest-facing channel integrations is currently complete. The private engineering project contains a FastAPI hotel-bookings API and an early hotel-policy RAG agent (human-supervised). See [Product channels and integrations](docs/product-channels-and-integrations.md) for the exact current position and staged plan.
 
 ## The opportunity
 
-Hotel teams answer recurring questions about room availability, facilities, policies, reservations and guest services. An assistant that can find approved information and prepare consistent replies could reduce repetitive work and help staff respond more quickly.
+Hotel teams answer recurring questions about room availability, facilities, policies, reservations and guest services. A human-supervised agent that can find approved information and prepare consistent replies could reduce repetitive work and help staff respond more quickly.
 
-The product direction is deliberately **human-supervised**: the assistant may prepare an action, but consequential booking operations must remain subject to authorised staff approval.
+The product direction is deliberately **human-supervised**: the agent may prepare an action, but consequential booking operations must remain subject to authorised staff approval.
 
 ## Intended guest-enquiry journey
 
@@ -47,6 +49,8 @@ flowchart LR
     I --> J
 ```
 
+Agents propose, humans approve.
+
 This is the target journey. It does not imply that all steps are currently integrated.
 
 ## Communication channels
@@ -58,7 +62,7 @@ This is the target journey. It does not imply that all steps are currently integ
 | AI telephone receptionist | Voice channel with staff transfer | Future — no telephony integration |
 | Email enquiries | Optional additional channel | Future option |
 
-The goal is one controlled assistant with separate channel adapters—not three separate AI products or repositories.
+The goal is one human-supervised agent with separate channel adapters—not three separate AI products or repositories.
 
 ## Engineering at a glance
 
@@ -119,7 +123,7 @@ This is a hypothesis, not validated demand. Customer discovery, measurable time 
 
 ## Prototype limitations and safe use
 
-- The existing assistant uses lexical word-overlap retrieval; it is not yet semantic or hybrid retrieval.
+- The existing agent uses lexical word-overlap retrieval; it is not yet semantic or hybrid retrieval.
 - Availability has relied on sample or hardcoded data; no live hotel PMS is connected.
 - A pending booking proposal is not yet a confirmed, persisted booking transaction.
 - Approval/resume is a demonstration, not a durable, securely user-bound transaction.
