@@ -17,7 +17,13 @@
 </p>
 
 > **Status:** Active development. This is a prototype, not a live hotel service or production booking system.  
-> This public repository is the project showcase. The application source code is maintained in a separate private development repository.
+> This public repository is the product and engineering showcase. The application source code is maintained in a separate private development repository.
+
+## The product direction
+
+One central Hotel AI Agent is being designed to support guest enquiries across multiple communication channels. The first planned demonstration is website chat, followed by WhatsApp Business. An AI telephone receptionist is a later capability.
+
+**Important:** none of those guest-facing channel integrations is currently complete. The private engineering project contains a FastAPI hotel-bookings API and an early hotel-policy RAG assistant. See [Product channels and integrations](docs/product-channels-and-integrations.md) for the exact current position and staged plan.
 
 ## The opportunity
 
@@ -29,18 +35,30 @@ The product direction is deliberately **human-supervised**: the assistant may pr
 
 ```mermaid
 flowchart LR
-    A[Guest enquiry] --> B[Understand intent]
-    B --> C[Find approved hotel information]
-    C --> D{Tool or action needed?}
-    D -- No --> E[Draft response]
-    D -- Yes --> F[Prepare proposed action]
-    F --> G[Staff approval]
-    G --> H[Authorised next step]
-    E --> I[Reply to guest]
-    H --> I
+    A[Guest enquiry] --> B[Channel adapter]
+    B --> C[Understand intent]
+    C --> D[Find approved hotel information]
+    D --> E{Tool or action needed?}
+    E -- No --> F[Draft response]
+    E -- Yes --> G[Prepare validated action]
+    G --> H[Staff approval where required]
+    H --> I[Authorised next step]
+    F --> J[Reply through original channel]
+    I --> J
 ```
 
 This is the target journey. It does not imply that all steps are currently integrated.
+
+## Communication channels
+
+| Channel | Intended role | Current status |
+|---|---|---|
+| Website chat | First guest-facing demonstration | Planned — no chat widget connected |
+| WhatsApp Business | Messaging channel using the same central agent | Planned — no account or webhook connected |
+| AI telephone receptionist | Voice channel with staff transfer | Future — no telephony integration |
+| Email enquiries | Optional additional channel | Future option |
+
+The goal is one controlled assistant with separate channel adapters—not three separate AI products or repositories.
 
 ## Engineering at a glance
 
@@ -51,7 +69,7 @@ This is the target journey. It does not imply that all steps are currently integ
 | Identity | JWT authentication and password hashing foundations |
 | AI | Enquiry classification and tool-calling prototypes |
 | Knowledge | Document cleaning, chunking and embedding foundations |
-| Retrieval | pgvector storage groundwork; semantic retrieval incomplete |
+| Retrieval | Lexical policy retrieval prototype; pgvector storage groundwork; semantic retrieval incomplete |
 | Control | Bounded agent-loop and human-approval demonstrations |
 | Quality | Automated tests and evaluation work in progress |
 
@@ -62,23 +80,28 @@ This is the target journey. It does not imply that all steps are currently integ
 | Booking API and database access | Prototype implemented |
 | Registration and login | Implemented foundations; security hardening required |
 | Enquiry classification | Prototype implemented; evaluation incomplete |
+| Hotel policy question answering | Early lexical retrieval + LLM answer prototype |
 | Document ingestion | Cleaning and chunking in progress |
 | Embeddings and vector storage | Foundation implemented |
 | Semantic vector retrieval | Not complete |
 | Tool calling | Prototype |
 | Human approval | Demonstration; durable transaction handling incomplete |
+| Website chat | Not implemented |
+| WhatsApp Business | Not implemented |
+| AI telephone receptionist | Not implemented |
+| Live hotel PMS integration | Not implemented |
 | End-to-end booking completion | Not implemented |
 | Production deployment and monitoring | Not demonstrated |
 
 ## Explore the project
 
-The technical detail is split into focused pages so the README stays quick to scan while the engineering decisions remain inspectable.
-
 | Guide | What it covers |
 |---|---|
+| [Product channels and integrations](docs/product-channels-and-integrations.md) | Website chat, WhatsApp and voice channel strategy, visual workflows, current status and image credits |
 | [Hotel operator guide](docs/hotel-operator-guide.md) | Agent jobs, guest workflows, staff handover and hotel value in hospitality language |
 | [System architecture](docs/architecture.md) | Components, boundaries, data flow and trust boundaries |
 | [Guest enquiry workflow](docs/guest-enquiry-workflow.md) | Intent handling, retrieval, tool decisions and human approval |
+| [Engineering code examples](docs/engineering-code-examples.md) | Selected real code excerpts and tests from the private engineering project |
 | [Engineering, testing and security](docs/engineering-quality.md) | Scratch work, formal tests, quality gates, security and evaluation |
 | [Roadmap and evidence](docs/roadmap-and-evidence.md) | What is built, what remains, and what evidence is required |
 
@@ -88,7 +111,7 @@ Experiments and isolated practice exercises are kept separate from the core appl
 
 ## Commercial hypothesis
 
-**Potential buyers:** independent hotels and hotel groups with recurring guest-enquiry workloads.
+**Potential buyers:** independent hotels, serviced-apartment operators and hotel groups with recurring guest-enquiry workloads.
 
 **Potential value:** reduce repetitive manual enquiry handling, improve response consistency and support staff outside normal working hours.
 
@@ -96,10 +119,11 @@ This is a hypothesis, not validated demand. Customer discovery, measurable time 
 
 ## Prototype limitations and safe use
 
-- Availability currently relies on sample or hardcoded data.
-- A pending booking proposal is not yet persisted as a confirmed PostgreSQL booking.
+- The existing assistant uses lexical word-overlap retrieval; it is not yet semantic or hybrid retrieval.
+- Availability has relied on sample or hardcoded data; no live hotel PMS is connected.
+- A pending booking proposal is not yet a confirmed, persisted booking transaction.
 - Approval/resume is a demonstration, not a durable, securely user-bound transaction.
-- Complete semantic retrieval and realistic RAG evaluation remain outstanding.
+- No website chat, WhatsApp Business or telephone channel is connected.
 - Authentication and authorisation require further hardening.
 - No production deployment or live customer use is claimed.
 
