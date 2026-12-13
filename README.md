@@ -4,11 +4,10 @@
   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lobby_Reception.jpg?width=960" alt="Hotel lobby reception at The Peninsula Paris" width="100%" />
 </p>
 
-<p align="center">
-  <strong>A human-supervised AI agent for hotel guest enquiries — explored through an engineering portfolio project.</strong>
-</p>
+**Hotel teams answer the same guest questions every day.**  
+This project explores a **human-supervised AI agent** that finds approved hotel information, prepares consistent replies, and stops for staff approval before any booking is confirmed.
 
-Autonomy level: approval-gated. The agent uses tools, retrieval and persisted state, but consequential actions (booking confirmation, guest-facing sends) require authorised human approval. Autonomy expands only as evaluation evidence supports it.
+Agents propose. Humans approve.
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active%20development-orange" alt="Active development" />
@@ -21,17 +20,52 @@ Autonomy level: approval-gated. The agent uses tools, retrieval and persisted st
 > **Status:** Active development. This is a prototype, not a live hotel service or production booking system.  
 > This public repository is the product and engineering showcase. The application source code is maintained in a separate private development repository.
 
+## Who this is for
+
+Independent hotels, serviced-apartment operators and hotel groups that handle recurring guest enquiries about policies, facilities and reservations.
+
+**Value hypothesis** (not validated demand): less repetitive enquiry handling, more consistent replies, and better cover outside normal desk hours — while keeping a human in control of bookings.
+
+See [Who this is for](docs/WHO_ITS_FOR.md) for more detail.
+
+## Why human-supervised?
+
+Hotels need control over inventory, rates and guest commitments. Full autonomy on bookings creates risk.
+
+The agent is deliberately **approval-gated**:
+
+- It can answer from approved policy text when evidence is strong enough.
+- It can check sample availability and draft a booking proposal.
+- Consequential actions require authorised staff approval before anything is treated as confirmed.
+
+This is the product differentiator, not a temporary limitation.  
+Details: [Why human-supervised?](docs/WHY_HUMAN_SUPERVISED.md)
+
+## What it does / does not do
+
+| It does (prototype) | It does not (yet) |
+|---|---|
+| Answer policy questions using lexical retrieval + LLM | Semantic or hybrid retrieval |
+| Classify guest enquiries | Live website chat, WhatsApp or voice |
+| Check sample availability and draft a booking proposal | Connect to a live hotel PMS |
+| Stop for human approval on booking actions | Complete an end-to-end confirmed booking autonomously |
+| Provide a FastAPI bookings API foundation | Production deployment or live customer use |
+
+Full status table and limitations are below.
+
+## See it in action
+
+An interactive simulation of the current prototype capabilities (policy question, availability check, booking proposal with staff approval gate) will live at:
+
+**[demo/interactive-demo.html](demo/interactive-demo.html)** *(coming next — pure front-end simulation, no real AI or network calls)*
+
+The demo will be clearly labelled “SIMULATION — PROTOTYPE” and will refuse free-text invention.
+
 ## The product direction
 
 One central Hotel AI Agent is being designed to support guest enquiries across multiple communication channels. The first planned demonstration is website chat, followed by WhatsApp Business. An AI telephone receptionist is a later capability.
 
 **Important:** none of those guest-facing channel integrations is currently complete. The private engineering project contains a FastAPI hotel-bookings API and an early hotel-policy RAG agent (human-supervised). See [Product channels and integrations](docs/product-channels-and-integrations.md) for the exact current position and staged plan.
-
-## The opportunity
-
-Hotel teams answer recurring questions about room availability, facilities, policies, reservations and guest services. A human-supervised agent that can find approved information and prepare consistent replies could reduce repetitive work and help staff respond more quickly.
-
-The product direction is deliberately **human-supervised**: the agent may prepare an action, but consequential booking operations must remain subject to authorised staff approval.
 
 ## Intended guest-enquiry journey
 
@@ -101,13 +135,17 @@ The goal is one human-supervised agent with separate channel adapters—not thre
 
 | Guide | What it covers |
 |---|---|
-| [Product channels and integrations](docs/product-channels-and-integrations.md) | Website chat, WhatsApp and voice channel strategy, visual workflows, current status and image credits |
-| [Hotel operator guide](docs/hotel-operator-guide.md) | Agent jobs, guest workflows, staff handover and hotel value in hospitality language |
-| [System architecture](docs/architecture.md) | Components, boundaries, data flow and trust boundaries |
-| [Guest enquiry workflow](docs/guest-enquiry-workflow.md) | Intent handling, retrieval, tool decisions and human approval |
-| [Engineering code examples](docs/engineering-code-examples.md) | Selected real code excerpts and tests from the private engineering project |
-| [Engineering, testing and security](docs/engineering-quality.md) | Scratch work, formal tests, quality gates, security and evaluation |
-| [Roadmap and evidence](docs/roadmap-and-evidence.md) | What is built, what remains, and what evidence is required |
+| [Product brief](docs/PRODUCT_BRIEF.md) | One-page operator overview |
+| [Who this is for](docs/WHO_ITS_FOR.md) | Target operators and value hypothesis |
+| [Why human-supervised?](docs/WHY_HUMAN_SUPERVISED.md) | Approval gate as the product feature |
+| [Safe claims](docs/SAFE_CLAIMS.md) | What may and may not be said publicly |
+| [Product channels and integrations](docs/product-channels-and-integrations.md) | Website chat, WhatsApp and voice channel strategy |
+| [Hotel operator guide](docs/hotel-operator-guide.md) | Agent jobs and staff handover in hospitality language |
+| [System architecture](docs/architecture.md) | Components, boundaries and trust |
+| [Guest enquiry workflow](docs/guest-enquiry-workflow.md) | Intent, retrieval, tools and approval |
+| [Engineering code examples](docs/engineering-code-examples.md) | Selected real code from the private repo |
+| [Engineering, testing and security](docs/engineering-quality.md) | Tests, quality gates and security |
+| [Roadmap and evidence](docs/roadmap-and-evidence.md) | What is built and what evidence is still required |
 
 ## Development discipline
 
